@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Perfect Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #00bfff, #800000);
+      padding: 20px;
+      margin: 0;
+      color: rgb(255, 255, 255);
+    }
+    .form-container {
+      max-width: 750px;
+      margin: auto;
+      /* background: rgba(0, 0, 0, 0.3); */
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+      border: 2px dashed white;
+      /* position: relative; */
+      /* overflow: visible; */
+      min-height: 800px; /* Ensure enough height */
+    }
+
+    /* GRID LAYOUT FOR PERFECT ALIGNMENT */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .form-label {
+      font-weight: bold;
+      text-align: left;
+      color: white;
+    }
+
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-input,
+    .form-dropdown,
+    .qualification-table input {
+      width: 300px;
+      padding: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: white;
+      color: black;
+      font-size: 14px;
+    }
+
+    .form-dropdown {
+      width: 80px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 15px;
+    }
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: white;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: white;
+    }
+
+    .hobbies-other {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: 150px;
+    }
+    .hobbies-other input {
+      width: 300px;
+    }
+
+    /* ADDRESS TEXTAREA */
+    .address-wrapper {
+      width: 100%;
+    }
+    .address-wrapper textarea {
+      width: 100%;
+      height: 80px;
+      padding: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: white;
+      color: black;
+    }
+
+    /* QUALIFICATION TABLE */
+    .qualification-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background: linear-gradient(to bottom, #00bfff, #800000);
+      color: white;
+      border: 2px solid white;
+    }
+    .qualification-table th,
+    .qualification-table td {
+      padding: 5px;
+      border: 1px solid white;
+      text-align: center;
+      font-weight: bold;
+    }
+    .qualification-table th {
+      background: rgba(0, 0, 0, 0.4);
+    }
+    .qualification-table input {
+      width: 90%;
+      padding: 3px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      background: white;
+      color: black;
+      font-size: 13px;
+    }
+
+    /* NOTES */
+    .input-note {
+      font-size: 0.85em;
+      color: #ddd;
+      white-space: nowrap;
+    }
+
+    /* DOB DROPDOWNS */
+    .dob-group {
+      display: flex;
+      gap: 5px;
+    }
+
+    /* COURSES LIST */
+    .courses-list {
+      margin-top: 15px;
+      padding-left: 20px;
+      line-height: 1.6;
+      color: white;
+    }
+
+    /* NOTE BELOW TABLE */
+    .note {
+      font-size: 0.8em;
+      color: #eee;
+      text-align: center;
+      margin-top: 5px;
+    }
+
+    /* BUTTON STYLING */
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .btn-submit {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="form-container" id="formContainer">
+
+    <div class="form-grid">
+
+      <!-- First Name -->
+      <label class="form-label">First Name</label>
+      <div class="input-wrapper">
+        <input type="text" class="form-input" value="Shubham" />
+        <span class="input-note">(Max 50 Characters Allowed)</span>
+      </div>
+
+      <!-- Last Name -->
+      <label class="form-label">Last Name</label>
+      <div class="input-wrapper">
+        <input type="text" class="form-input" value="Pradhan" />
+        <span class="input-note">(Max 50 Characters Allowed)</span>
+      </div>
+
+      <!-- Email ID -->
+      <label class="form-label">Email ID</label>
+      <input type="email" class="form-input" value="shubham001@gmail.com" />
+
+      <!-- Mobile Number -->
+      <label class="form-label">Mobile Number</label>
+      <div class="input-wrapper">
+        <input type="text" class="form-input" value="9870xxxxxx" />
+        <span class="input-note">(10 Digits Allowed)</span>
+      </div>
+
+      <!-- Gender -->
+      <label class="form-label">Gender</label>
+      <div class="radio-group">
+        <label><input type="radio" name="gender" checked /> Male</label>
+        <label><input type="radio" name="gender" /> Female</label>
+      </div>
+
+      <!-- Date of Birth -->
+      <label class="form-label">Date of Birth(DOB)</label>
+      <div class="dob-group">
+        <select class="form-dropdown" id="day">
+          <option value="">Day</option>
+          <script>
+            for (let i = 1; i <= 31; i++) {
+              document.write(`<option value="${i}">${i}</option>`);
+            }
+          </script>
+        </select>
+        <select class="form-dropdown" id="month">
+          <option value="">Month</option>
+          <option value="Jan">Jan</option>
+          <option value="Feb">Feb</option>
+          <option value="Mar">Mar</option>
+          <option value="Apr">Apr</option>
+          <option value="May">May</option>
+          <option value="Jun">Jun</option>
+          <option value="Jul">Jul</option>
+          <option value="Aug">Aug</option>
+          <option value="Sep">Sep</option>
+          <option value="Oct">Oct</option>
+          <option value="Nov">Nov</option>
+          <option value="Dec">Dec</option>
+        </select>
+        <select class="form-dropdown" id="year">
+          <option value="">Year</option>
+          <script>
+            for (let i = 2025; i >= 1950; i--) {
+              document.write(`<option value="${i}">${i}</option>`);
+            }
+          </script>
+        </select>
+      </div>
+
+      <!-- Address -->
+      <label class="form-label">Address</label>
+      <div class="address-wrapper">
+        <textarea></textarea>
+      </div>
+
+      <!-- City -->
+      <label class="form-label">City</label>
+      <div class="input-wrapper">
+        <input type="text" class="form-input" value="New Delhi" />
+        <span class="input-note">(Max 50 Characters Allowed)</span>
+      </div>
+
+      <!-- Pin Code -->
+      <label class="form-label">Pin Code</label>
+      <div class="input-wrapper">
+        <input type="text" class="form-input" value="110066" />
+        <span class="input-note">(Max 6 Numbers Allowed)</span>
+      </div>
+
+      <!-- State -->
+      <label class="form-label">State</label>
+      <div class="input-wrapper">
+        <input type="text" class="form-input" value="Delhi" />
+        <span class="input-note">(Max 50 Characters Allowed)</span>
+      </div>
+
+      <!-- Country -->
+      <label class="form-label">Country</label>
+      <input type="text" class="form-input" value="India" />
+
+      <!-- Hobbies -->
+      <label class="form-label">Hobbies</label>
+      <div class="checkbox-group">
+        <div class="checkbox-item"><input type="checkbox" checked /><label>Travelling</label></div>
+        <div class="checkbox-item"><input type="checkbox" checked /><label>Singing</label></div>
+        <div class="checkbox-item"><input type="checkbox" checked /><label>Dancing</label></div>
+        <div class="checkbox-item"><input type="checkbox" checked /><label>Cooking</label></div>
+        <div class="checkbox-item"><input type="checkbox" checked /><label>Others</label></div>
+      </div>
+
+    </div>
+
+    <!-- Hobbies Others Input -->
+    <div class="hobbies-other">
+      <div class="input-wrapper">
+        <input type="text" value="Ex-Painting" />
+        <span class="input-note">(Max 50 Characters Allowed)</span>
+      </div>
+    </div>
+
+    <!-- Qualification Table -->
+    <div class="form-row">
+      <label class="form-label">Qualification</label>
+      <table class="qualification-table">
+        <thead>
+          <tr>
+            <th>Sl.No.</th>
+            <th>Examination</th>
+            <th>Board</th>
+            <th>Percentage</th>
+            <th>Year of Passing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Class X</td><td><input type="text" /></td><td><input type="text" /></td><td><input type="text" /></td></tr>
+          <tr><td>2</td><td>Class XII</td><td><input type="text" /></td><td><input type="text" /></td><td><input type="text" /></td></tr>
+          <tr><td>3</td><td>Graduation (UG)</td><td><input type="text" /></td><td><input type="text" /></td><td><input type="text" /></td></tr>
+          <tr><td>4</td><td>Masters (PG)</td><td><input type="text" /></td><td><input type="text" /></td><td><input type="text" /></td></tr>
+          <tr><td>5</td><td>Ph D</td><td><input type="text" /></td><td><input type="text" /></td><td><input type="text" /></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">(10 char max) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (upto 2 decimal)</div>
+
+    <!-- Courses -->
+    <div class="form-row">
+      <label class="form-label">Courses</label>
+      <ul class="courses-list">
+        <li>BCA(Bachelor of Computer Applications)</li>
+        <li>B.Com(Bachelor of Commerce)</li>
+        <li>B.Sc(Bachelor of Science)</li>
+        <li>BA(Bachelor of Arts)</li>
+      </ul>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="button-container">
+      <button class="btn btn-submit" onclick="handleSubmit()">Submit</button>
+    </div>
+
+  </div>
+
+  <script>
+    // Set default DOB values
+    document.getElementById('day').value = '1';
+    document.getElementById('month').value = 'Jan';
+    document.getElementById('year').value = '2000';
+
+    function handleSubmit() {
+    
+      alert('Form submitted successfully!');
+    }
+
+  </script>
+</body>
+</html>
